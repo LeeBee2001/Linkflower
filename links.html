@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Your Name</title>
+  <meta name="description" content="A short description of your page.">
+
+  <style>
+    :root {
+      --bg: #f2f2f2;
+      --card: #ffffff;
+      --text: #111111;
+      --subtext: #555555;
+      --muted: #888888;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #007aff;
+      --shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #ffffff;
+        --subtext: #cfcfcf;
+        --muted: #8e8e93;
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: none;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: max(32px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      text-align: center;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .profile { margin-bottom: 28px; }
+
+    .logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card);
+      box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--border), 0 8px 24px rgba(0, 0, 0, 0.18);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+    .bio { margin: 0 auto; max-width: 340px; font-size: 15px; line-height: 1.5; color: var(--subtext); }
+
+    .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px 12px 12px;
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      text-align: left;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .link:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .link:active { transform: scale(0.98); }
+    .link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .icon {
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+    .icon svg, .icon img { width: 24px; height: 24px; }
+
+    .label { flex: 1; min-width: 0; }
+    .label strong { display: block; font-size: 16px; font-weight: 600; }
+    .label span { display: block; font-size: 13px; color: var(--subtext); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .chevron { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    footer { width: 100%; max-width: 440px; margin-top: 36px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .hashtags { margin-top: 6px; font-size: 11px; opacity: 0.85; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link { transition: none; }
+      .link:hover, .link:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="profile">
+      <!-- Profile picture: adjust the path. If the file is missing, a placeholder is shown. -->
+      <img class="logo" id="logo" src="profile.jpg" alt="Profile picture">
+      <h1>Your Name or Project</h1>
+      <p class="bio">
+        A short description: who are you and what can people find on this page?
+      </p>
+    </header>
+
+    <ul class="links" id="links"></ul>
+  </main>
+
+  <footer>
+    © 2026 – Your Name or Project<br>
+    All rights reserved.
+    <div class="hashtags">
+      #Hashtag1 #Hashtag2 #Hashtag3
+    </div>
+  </footer>
+
+<script>
+/* ------------------------------------------------------------
+   title       Headline of the button
+   subtitle    small line below (optional)
+   url         Target (https://…, mailto:…, tel:…)
+   icon        Name from the list below
+   image       Alternative to icon: your own image file, e.g. "logo.svg"
+   color       Icon background (hex or CSS gradient)
+   active      false = temporarily hide the link (optional)
+   ------------------------------------------------------------ */
+const LINKS = [
+  {
+    title: "New: Featured link",
+    subtitle: "Custom logo instead of an icon",
+    url: "https://example.com",
+    image: "logo.svg",
+    color: "#14211d"
+  },
+  {
+    title: "Instagram",
+    subtitle: "@yourname",
+    url: "https://instagram.com/yourname",
+    icon: "instagram",
+    color: "linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7)"
+  },
+  {
+    title: "YouTube",
+    subtitle: "@yourchannel",
+    url: "https://youtube.com/@yourchannel",
+    icon: "youtube",
+    color: "#ff0033"
+  },
+  {
+    title: "Website",
+    subtitle: "Visit the website",
+    url: "https://example.com",
+    icon: "website",
+    color: "#007aff"
+  },
+  {
+    title: "Video",
+    subtitle: "Watch our video",
+    url: "https://youtu.be/XXXXXXXXXXX",
+    icon: "film",
+    color: "#af52de"
+  },
+  {
+    title: "Contact",
+    subtitle: "Send us an email!",
+    url: "mailto:name@example.com",
+    icon: "mail",
+    color: "#ff9500"
+  }
+];
+
+const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#c7c7cc"/>' +
+  '<circle cx="48" cy="38" r="16" fill="#fff"/><path d="M16 88c2-18 16-28 32-28s30 10 32 28z" fill="#fff"/></svg>'
+);
+const logo = document.getElementById('logo');
+logo.onerror = () => { logo.onerror = null; logo.src = PLACEHOLDER; };
+
+const SVG = (inner, solid) =>
+  '<svg viewBox="0 0 24 24" aria-hidden="true" ' +
+  (solid ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') +
+  '>' + inner + '</svg>';
+
+/* ------------------------------------------------------------
+   AVAILABLE ICON NAMES (for  icon: "…"  in the list above)
+   instagram, youtube, website, film, link,
+   mail, phone, chat (e.g. WhatsApp), help, calendar, document,
+   download, survey, group, news, photo, music (e.g. TikTok/Spotify),
+   book, location, heart, star
+   ------------------------------------------------------------ */
+const ICONS = {
+  instagram: SVG('<path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/>', true),
+  youtube: SVG('<path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/>', true),
+  website: SVG('<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>'),
+  film: SVG('<rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>'),
+  link: SVG('<path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>'),
+  mail: SVG('<path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M22 6l-10 7L2 6"/>'),
+  phone: SVG('<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>'),
+  chat: SVG('<path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8z"/>'),
+  help: SVG('<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'),
+  calendar: SVG('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  document: SVG('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>'),
+  download: SVG('<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>'),
+  survey: SVG('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>'),
+  group: SVG('<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>'),
+  news: SVG('<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/>'),
+  photo: SVG('<path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/>'),
+  music: SVG('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
+  book: SVG('<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>'),
+  location: SVG('<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>'),
+  heart: SVG('<path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/>'),
+  star: SVG('<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/>')
+};
+
+const CHEVRON = '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+const list = document.getElementById('links');
+
+LINKS.forEach(item => {
+  if (item.active === false) return;
+
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.className = 'link';
+  a.href = item.url || '#';
+  if (/^https?:/i.test(a.href)) { a.target = '_blank'; a.rel = 'noopener'; }
+
+  const icon = document.createElement('span');
+  icon.className = 'icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.style.background = item.color || '#636366';
+
+  if (item.image) {
+    const img = document.createElement('img');
+    img.src = item.image;
+    img.alt = '';
+    img.onerror = () => { icon.innerHTML = ICONS.link; };   // Fallback if the file is missing
+    icon.appendChild(img);
+  } else {
+    icon.innerHTML = ICONS[item.icon] || ICONS.link;
+  }
+
+  const label = document.createElement('span');
+  label.className = 'label';
+  const strong = document.createElement('strong');
+  strong.textContent = item.title || '';
+  label.appendChild(strong);
+  if (item.subtitle) {
+    const sub = document.createElement('span');
+    sub.textContent = item.subtitle;
+    label.appendChild(sub);
+  }
+
+  a.append(icon, label);
+  a.insertAdjacentHTML('beforeend', CHEVRON);
+  li.appendChild(a);
+  list.appendChild(li);
+});
+</script>
+</body>
+</html>
